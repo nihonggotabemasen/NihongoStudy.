@@ -1,0 +1,23 @@
+PEMBARUAN NIHONGO STUDY - DATABASE KOSAKATA JLPT
+
+Apa yang diperbaiki:
+- Mengganti data contoh 4-6 kata per level dengan pemuatan database OpenJLPT N5-N1.
+- Target dataset: sekitar 7.808 kosakata.
+- Memperbaiki pencarian agar mencari kanji, kana, romaji, dan arti.
+- Kartu kosakata dan kuis mengambil data dari database lengkap.
+- Data diunduh saat proses GitHub Actions, lalu dibundel ke APK. Aplikasi tetap offline setelah dipasang.
+- Build mencoba menerjemahkan arti Inggris ke Bahasa Indonesia memakai Argos Translate (model lokal saat build). Arti Inggris sumber tetap disertakan sebagai pembanding.
+
+CARA PEMBARUAN REPOSITORY:
+1. Ekstrak ZIP ini di komputer.
+2. Buka folder NihongoStudyAndroid hasil ekstraksi.
+3. Unggah SELURUH ISI folder ke repository GitHub yang sudah ada, pada lokasi root (sejajar dengan app/, build.gradle, settings.gradle).
+4. Jika diminta, pilih replace/overwrite untuk file yang sudah ada.
+5. Pastikan folder scripts/ dan .github/workflows/ ikut terunggah.
+6. Commit changes. GitHub Actions akan otomatis berjalan.
+7. Setelah build hijau, unduh artifact NihongoStudy-debug-apk dan instal app-debug.apk dari ZIP artifact.
+
+CATATAN:
+- Dataset OpenJLPT adalah daftar komunitas; JLPT tidak menerbitkan daftar kosakata resmi terkini.
+- Cek vocab-build-report.json pada artifact untuk jumlah kata dan jumlah arti yang berhasil diterjemahkan ke Bahasa Indonesia. Bila model terjemahan tidak tersedia saat build, arti Inggris tetap tampil sebagai fallback.
+- Versi ini memperluas kosakata. Materi kanji dan grammar yang ada pada proyek alpha belum diganti menjadi database lengkap.

@@ -17,19 +17,8 @@ Project source: https://github.com/evanclan/OpenJLPT
 License details: https://github.com/evanclan/OpenJLPT/blob/main/LICENSE
 
 
-## Status rilis dan batasan materi
+## Expanded offline vocabulary database
 
-- Aplikasi berjalan melalui Android WebView dan memuat aset lokal (`file:///android_asset/index.html`).
-- Tidak ada izin INTERNET, mikrofon, atau akses jaringan yang diminta aplikasi.
-- Progres disimpan lokal pada perangkat melalui browser storage WebView.
-- Data kosakata/kanji/grammar di dalam aset saat ini masih data contoh untuk uji fungsi. Jangan menganggap jumlah target 7.811 kosakata, 2.383 kanji, dan 526 grammar sudah terpenuhi. Paket data lengkap harus dimasukkan, diperiksa duplikasi/arti/cara baca, dan diuji sebelum dinyatakan final.
+The GitHub Actions workflow downloads the OpenJLPT N5–N1 vocabulary data at build time and bundles it into `app/src/main/assets/vocab-data.js`. The resulting APK works offline and includes approximately 7,800 words. English source glosses are retained; Indonesian glosses are generated during the build when the Argos Translate en→id model is available. Check `vocab-build-report.json` in the Actions artifact for the exact counts and translation coverage.
 
-## Build APK dengan GitHub Actions
-
-1. Buat repository GitHub baru bernama `NihongoStudyAndroid`.
-2. Upload seluruh isi folder proyek ini (bukan folder ZIP sebagai satu file) ke branch `main`.
-3. Buka tab **Actions**, pilih **Build Nihongo Study APK**, lalu tekan **Run workflow**.
-4. Setelah selesai, buka hasil workflow dan unduh artifact `NihongoStudy-debug-apk`.
-5. Ekstrak ZIP artifact, lalu instal `app-debug.apk` pada Android. Untuk instalasi, Android mungkin meminta izin memasang aplikasi dari sumber tersebut.
-
-Build membutuhkan koneksi internet di GitHub Actions untuk mengunduh Gradle dan Android Gradle Plugin. Setelah APK terpasang, materi lokal aplikasi dapat digunakan tanpa internet.
+Dataset attribution and license: see `OPENJLPT-NOTICE.md` (CC BY-SA 4.0). JLPT levels are community estimates, not official current lists.
